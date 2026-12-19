@@ -4,7 +4,11 @@
 //       Icons with their text labels.
 //       Outputs are listed by name because waybar ignores "!" exclusions:
 //       ["*", "!HDMI-A-1"] still draws on HDMI-A-1. So if a new machine
-//       shows no bar at all, add its output name here.
+//       shows no bar at all, add its output name here. Connector names shift
+//       when the GPUs enumerate in a different order (DP-1 -> DP-3,
+//       HDMI-A-1/2 -> HDMI-A-3/4), so both sets are listed, plus each monitor's
+//       description. HDMI-A-3 is left out of the narrow bar because on the
+//       laptop it is the mirrored external screen; the description covers it here.
 //   [1] the narrow bar -- the two portrait monitors (1080px wide). Same
 //       modules, but every status module is reduced to its icon: with text
 //       they overflow past the centre of such a narrow bar.
@@ -199,7 +203,9 @@
     },
     "output": [
       "DP-1",
-      "eDP-1"
+      "DP-3",
+      "eDP-1",
+      "ASUSTek COMPUTER INC ASUS VG249Q1A R4LMQS032818"
     ]
   },
   {
@@ -384,7 +390,10 @@
     },
     "output": [
       "HDMI-A-1",
-      "HDMI-A-2"
+      "HDMI-A-2",
+      "HDMI-A-4",
+      "Microstep MSI MP2412 BA9H414100653",
+      "Microstep MSI MP2412 BA9H414201081"
     ]
   }
 ]

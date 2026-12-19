@@ -66,6 +66,9 @@ local menu        = "hyprlauncher"
 
 hl.on("hyprland.start", function ()
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE QT_QPA_PLATFORMTHEME && systemctl --user start hyprland-session.target")
+  -- Unlock KWallet with the login password captured by pam_kwallet at the login screen
+  -- (Plasma runs this via XDG autostart; Hyprland doesn't, so Brave would prompt for it)
+  hl.exec_cmd("/usr/libexec/pam_kwallet_init")
   hl.exec_cmd("waybar")
   hl.exec_cmd("hyprpaper")
   -- QoL: polkit password prompts and idle/lock handling (systemd user services)
